@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Portofolio - Bianca Kintan Prameswari</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Define a color palette using CSS variables for easy changes */
+        :root {
+            /* Warna Akses Baru (Biru Kalem) */
+            --primary-blue: #4fc3f7; /* Soft Sky Blue / Light Blue */
+            --secondary-gold: #ffc107; /* Gold / Amber */
+
+            /* Warna Latar Belakang Baru (Sangat Terang) */
+            --dark-background: #263238; /* Darker Blue-Gray for sidebar */
+            --light-background: #f0f4f7; /* Biru Abu-abu Sangat Terang untuk body/main background */
+
+            /* Warna Teks */
+            --text-dark: #37474f; 
+            --text-light: #cfd8dc; 
+            --border-light: #cfd8dc; 
+        }
+
+        /* General Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-background); 
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation: Menggunakan FIXED position untuk tampilan desktop */
+        .sidebar {
+            width: 250px;
+            background-color: var(--dark-background); 
+            color: #fff;
+            padding: 20px;
+            position: fixed; /* Penting agar sidebar tetap di tempat */
+            height: 100%;
+            overflow-y: auto;
+            text-align: center;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); 
+            z-index: 1030; /* Agar di atas konten lain */
+        }
+        
+        .banner-logo h2 {
+            /* Gaya Logo */
+            color: var(--secondary-gold) !important;
+        }
+
+
+        .profile-photo img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--primary-blue); 
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .typed-text-output {
+            display: block;
+            height: 20px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-light); 
+            margin-bottom: 20px;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            margin: 8px 0;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            padding: 10px 15px;
+            transition: background-color 0.3s, color 0.3s;
+            text-align: left;
+            border-radius: 4px;
+        }
+
+        .nav-menu a i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: var(--text-light); 
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: rgba(79, 195, 247, 0.2); 
+            color: var(--primary-blue); 
+        }
+        
+        .nav-menu a:hover i {
+            color: var(--primary-blue); 
+        }
+
+        /* Active link style */
+        .nav-menu a.active {
+            background-color: var(--primary-blue);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .nav-menu a.active i {
+            color: #fff;
+        }
+
+        .social-links {
+            margin-top: 25px; 
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+
+        .social-links a {
+            color: var(--text-light); 
+            font-size: 1.5rem;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-gold); 
+        }
+
+        /* Main Content: Diberi margin kiri sebesar lebar sidebar untuk tampilan desktop */
+        #main-content {
+            margin-left: 250px;
+            padding: 30px;
+            flex-grow: 1;
+            background-color: var(--light-background); 
+        }
+
+        /* Section blocks (Konten Kanan) */
+        .section {
+            background-color: #fff; 
+            padding: 40px 30px; 
+            margin-bottom: 30px;
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+            border: 1px solid var(--border-light); 
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark); 
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-blue); 
+            margin-top: 5px;
+            border-radius: 2px;
+        }
+
+        /* Info Grid: Menggunakan layout Bootstrap row/col */
+        .info-grid {
+            padding: 15px 0;
+            border-top: 1px dashed var(--border-light); 
+            color: var(--text-dark);
+        }
+
+        /* Experience & Education Item */
+        .job-item, .edu-item {
+            border-left: 5px solid var(--primary-blue); 
+        }
+
+        .date {
+            color: var(--primary-blue); 
+        }
+
+        /* Skills Item */
+        .skills-category li {
+            background: #e1f5fe; 
+            border-left: 3px solid var(--primary-blue); 
+        }
+
+        /* Footer: Diberi margin kiri sebesar lebar sidebar untuk tampilan desktop */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: var(--dark-background); 
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-left: 250px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Media Queries for Responsiveness (Mobile: kurang dari 992px) */
+        @media (max-width: 991.98px) {
+            .sidebar {
+                width: 100%;
+                position: relative; /* Fixed dinonaktifkan di mobile */
+                height: auto;
+                padding: 20px;
+                text-align: center;
+            }
+
+            #main-content {
+                margin-left: 0; /* Margin kiri dinonaktifkan di mobile */
+                padding: 20px;
+            }
+
+            .sidebar .nav-menu {
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                margin-top: 15px;
+            }
+
+            .nav-menu ul {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .nav-menu li {
+                margin: 5px;
+            }
+
+            .nav-menu a {
+                padding: 8px 10px;
+            }
+            
+            footer {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <header class="sidebar col-lg-3">
+                <div class="banner-logo py-3 mb-3" style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                    <h2 class="h5 text-uppercase fw-bold m-0" style="letter-spacing: 2px;">B.K.P</h2>
+                    <small class="d-block" style="color: var(--text-light);">CV Portfolio</small>
+                </div>
+                
+                <div class="profile-photo">
+                    <img src="assets/img/bianca_profile.png" alt="Foto Profil Bianca Kintan Prameswari"> 
+                </div>
+                
+                <h1>Bianca Kintan Prameswari</h1>
+                <p class="typed-text-output"></p>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="#about" class="active"><i class="fas fa-user"></i> About</a></li>
+                        <li><a href="#experience"><i class="fas fa-briefcase"></i> Experience</a></li>
+                        <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                        <li><a href="#skills"><i class="fas fa-tools"></i> Skills</a></li>
+                        <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="social-links">
+                    <a href="mailto:biancakintan10@gmail.com"><i class="fas fa-envelope"></i></a>
+                    <a href="tel:085706291591"><i class="fas fa-phone"></i></a>
+                    <a href="https://instagram.com/bii.kintann" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </header>
+            
+            <main id="main-content" class="col-lg-9 offset-lg-3">
+                
+                <section id="about" class="section">
+                    <h2 class="section-title">About Me</h2>
+                    <div class="about-content">
+                        <p>An enthusiastic and fast-learning university student currently in the second semester, seeking opportunities to gain practical experience and contribute meaningfully in a professional setting. Highly motivated, disciplined, and eager to develop new skills across various roles and industries. Active involvement in student organizations during high school has helped build strong communication, teamwork, and leadership abilities. Ready to take on new challenges, deliver excellent performance, and grow both personally and professionally in a dynamic work environment.</p>
+                        
+                        <div class="row info-grid">
+                            <div class="col-md-6 col-12 mb-2"><strong>Email:</strong> <span>biancakintan10@gmail.com</span></div>
+                            <div class="col-md-6 col-12 mb-2"><strong>Phone:</strong> <span>085706291591</span></div>
+                            <div class="col-md-6 col-12 mb-2"><strong>University:</strong> <span>Budi Luhur University</span></div>
+                            <div class="col-md-6 col-12 mb-2"><strong>Major:</strong> <span>Information Systems</span></div>
+                            <div class="col-md-6 col-12 mb-2"><strong>GPA (Current):</strong> <span>3.75</span></div>
+                            <div class="col-md-6 col-12 mb-2"><strong>Address:</strong> <span>Jl.Taman Mutiara No.15, 15153</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="experience" class="section">
+                    <h2 class="section-title">Experience</h2>
+                    
+                    <div class="job-item p-3 mb-4 rounded shadow-sm">
+                        <h3>Teaching Assistant</h3>
+                        <p class="company">Budi Luhur University</p>
+                        <p class="date">2024 – Present</p>
+                        <ul>
+                            <li>Assisted lecturers in preparing course materials and managing assignments.</li>
+                            <li>Supported students with academic tasks and provided guidance during practical sessions.</li>
+                            <li>Developed strong organizational, communication, and time management skills.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-item p-3 mb-4 rounded shadow-sm">
+                        <h3>Data Entry & Inventory Assistant</h3>
+                        <p class="company">SMAS Yadika 5 Joglo – Multipurpose Store</p>
+                        <p class="date">Period: [2021-2024]</p>
+                        <h4>Microsoft Access & Excel</h4>
+                        <ul>
+                            <li>Utilized **Microsoft Access** to manage inventory data for the school's multipurpose store.</li>
+                            <li>Recorded and monitored stock levels, incoming and outgoing goods, and monthly financial reports.</li>
+                            <li>Assisted in ensuring accurate data entry for tracking product availability, sales, and expenditures.</li>
+                            <li>Applied formulas such as SUM, AVERAGE, and COUNT for automated calculations in **Excel**.</li>
+                            <li>Contributed to the monthly evaluation of stock levels, revenue, and expenses to support operational efficiency.</li>
+                        </ul>
+                    </div>
+
+                    <h2 class="section-title">Extracurricular Activities</h2>
+                     <div class="job-item p-3 mb-4 rounded shadow-sm">
+                        <h3>Rokris (Christian Student Fellowship) - Treasurer Role</h3>
+                        <p class="company">SMAS YADIKA 5 Joglo</p>
+                        <ul>
+                            <li>Served as **treasurer**, responsible for managing budgets, organizing financial records, and ensuring transparency in fund usage.</li>
+                            <li>Improved **leadership abilities** by coordinating group activities and assisting in event organization.</li>
+                            <li>Gained confidence in communication through leading prayers, sharing sessions, and presentations (Public Speaking).</li>
+                            <li>Enhanced sensitivity and care for others through active participation in social initiatives (Social Outreach).</li>
+                        </ul>
+                    </div>
+
+                </section>
+
+                <section id="education" class="section">
+                    <h2 class="section-title">Education</h2>
+                    
+                    <div class="edu-item p-3 mb-4 rounded shadow-sm">
+                        <h3>Bachelor’s Degree in Information Systems</h3>
+                        <p class="institution">Budi Luhur University, Petukangan Utara, South Jakarta</p>
+                        <p class="date">June 2024 – Expected 2028</p>
+                        <p>Current GPA: **3.75**</p>
+                        <p>Relevant coursework: Introduction to Information Systems, Programming Basics, Data Management.</p>
+                    </div>
+
+                    <div class="edu-item p-3 mb-4 rounded shadow-sm">
+                        <h3>Social Sciences Majors (IPS)</h3>
+                        <p class="institution">SMAS Yadika 5, Kota Jakarta Barat</p>
+                        <p class="date">2021 – 2024</p>
+                        <p>Graduated with excellent academic performance.</p>
+                    </div>
+                </section>
+
+                <section id="skills" class="section">
+                    <h2 class="section-title">Skills</h2>
+                    
+                    <div class="row skills-container">
+                        <div class="col-md-6 col-12 skills-category mb-4">
+                            <h3>Soft Skills</h3>
+                            <ul class="list-unstyled">
+                                <li class="p-2 mb-2">**Teamwork** – Able to collaborate effectively in group settings and contribute to team objectives.</li>
+                                <li class="p-2 mb-2">**Communication** – Strong verbal and written communication skills in both Indonesian and English.</li>
+                                <li class="p-2 mb-2">Customer Service – Friendly and approachable; dedicated to creating a positive experience for others.</li>
+                                <li class="p-2 mb-2">Time Management – Skilled in balancing academic responsibilities and assistant duties efficiently.</li>
+                                <li class="p-2 mb-2">**Adaptability** – Quick learner who adjusts well to new environments and challenges.</li>
+                                <li class="p-2 mb-2">Problem-Solving – Able to think critically and resolve minor issues independently.</li>
+                                <li class="p-2 mb-2">Attention to Detail – Careful and precise in both academic work and practical tasks.</li>
+                                <li class="p-2 mb-2">Leadership (from extracurriculars)</li>
+                            </ul>
+                        </div>
+
+                        <div class="col-md-6 col-12 skills-category mb-4">
+                            <h3>Technical Skills</h3>
+                            <ul class="list-unstyled">
+                                <li class="p-2 mb-2">Data Entry</li>
+                                <li class="p-2 mb-2">**Microsoft Office** (Word, PowerPoint)</li>
+                                <li class="p-2 mb-2">**Microsoft Excel** (SUM, AVERAGE, COUNT formulas)</li>
+                                <li class="p-2 mb-2">**Microsoft Access** (Inventory Management)</li>
+                                <li class="p-2 mb-2">Programming Basics (Conceptual)</li>
+                                <li class="p-2 mb-2">Data Management (Conceptual)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="contact" class="section">
+                    <h2 class="section-title">Contact</h2>
+                    <p>Ready to take on new challenges. Please feel free to reach out via:</p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> Email: <a href="mailto:biancakintan10@gmail.com">biancakintan10@gmail.com</a></p>
+                        <p><i class="fas fa-phone"></i> Phone: <a href="tel:085706291591">085706291591</a></p>
+                        <p><i class="fas fa-map-marker-alt"></i> Address: Jl.Taman Mutiara No.15, 15153</p>
+                        <p><i class="fab fa-instagram"></i> Instagram: <a href="https://instagram.com/bii.kintann" target="_blank">@bii.kintann</a></p>
+                    </div>
+                </section>
+
+                <footer class="mt-4">
+                    <p class="m-0">&copy; 2025 Bianca Kintan Prameswari CV. Built with HTML, CSS, and JS.</p>
+                </footer>
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const typedTextOutput = document.querySelector('.typed-text-output');
+            const textArray = ["Mahasiswi Sistem Informasi", "Teaching Assistant", "Data Entry Enthusiast", "Fast Learner"];
+            let textArrayIndex = 0;
+            let charIndex = 0;
+
+            function type() {
+                if (charIndex < textArray[textArrayIndex].length) {
+                    typedTextOutput.textContent += textArray[textArrayIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, 100); 
+                } else {
+                    setTimeout(erase, 1500); 
+                }
+            }
+
+            function erase() {
+                if (charIndex > 0) {
+                    typedTextOutput.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, 50); 
+                } else {
+                    textArrayIndex++;
+                    if (textArrayIndex >= textArray.length) {
+                        textArrayIndex = 0;
+                    }
+                    setTimeout(type, 500); 
+                }
+            }
+
+            // Memulai efek pengetikan
+            setTimeout(type, 1000);
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+
+                    // Update active class
+                    document.querySelectorAll('nav a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+
+            // Set active class on scroll
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('nav a');
+                const scrollY = window.pageYOffset;
+
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 50; // Offset 50px
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Initial active class set (for when page loads at top)
+            if (document.querySelector('section')) {
+                // Find the first section element and set its corresponding nav link to active
+                const firstSectionId = document.querySelector('section').id;
+                const firstNavLink = document.querySelector('nav a[href="#' + firstSectionId + '"]');
+                if (firstNavLink) {
+                    firstNavLink.classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
